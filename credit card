@@ -10,10 +10,10 @@ public class CreditCard {
     private String cardHolderName;
     private String expirationDate;
     private String cvv;
-    
+
     /**
      * Constructs a new CreditCard instance with all required attributes.
-     * 
+     *
      * @param cardNumber     The 16-digit credit card number
      * @param cardHolderName The name of the person on the card
      * @param expirationDate The card's expiry date (e.g., MM/YY)
@@ -69,13 +69,15 @@ public class CreditCard {
     @Override
     public String toString() {
         // Mask the card number, exposing only the final 4 digits if the input is valid
-        String maskedCard = (cardNumber != null && cardNumber.length() >= 4) 
-                ? "#### #### #### " + cardNumber.substring(cardNumber.length() - 4) 
+        String maskedCard = (cardNumber != null && cardNumber.length() >= 4)
+                ? "#### #### #### " + cardNumber.substring(cardNumber.length() - 4)
                 : "Invalid Card Number";
 
         // Build and return the formatted display string
-        return "---Credit Card Details---" + 
-               "\nCard Number: " + maskedCard + // Safely masked
-               "\nCard Holder Name: " + cardHolderName + 
-               "\nExpiration Date: " + expirationDate + 
-               "\nCVV: ###"; // CVV is completely hidden
+        return "---Credit Card Details---" +
+                "\nCard Number: " + maskedCard + // Safely masked
+                "\nCard Holder Name: " + cardHolderName +
+                "\nExpiration Date: " + expirationDate +
+                "\nCVV: ###"; // CVV is completely hidden
+    }
+}
