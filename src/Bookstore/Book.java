@@ -13,7 +13,7 @@ public class Book {
     private BigDecimal price;
     private int stockQuantity;
 
-    // New information required for your feature
+    // information required for publisher
     private String publisher;
     private int copiesSold;
     private double rating;
