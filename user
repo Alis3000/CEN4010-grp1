@@ -9,14 +9,14 @@ public class User {
     private String firstName;
     private String lastName;
     private String emailAddress;
-    
+
     // Physical address fields
     private String streetAddress;
     private String city;
     private String state;
     private String zipCode;
     private String country;
-    
+
     // Account credentials and payment information
     private String userName;
     private char[] password; // Stored as char[] instead of String for enhanced memory safety
@@ -144,12 +144,12 @@ public class User {
      */
     @Override
     public String toString() {
-        return "---User Profile---" + 
-               "\nUsername:" + userName + 
-               "\nFull Name: " + firstName + " " + lastName + 
-               "\nEmail: " + emailAddress + 
-               "\nStreet Address: " + streetAddress + 
-               "\n" + city + ", " + state + " " + zipCode + 
-               "\n" + country;
+        return "---User Profile---" +
+                "\nUsername:" + userName +
+                "\nFull Name: " + firstName + " " + lastName +
+                "\nEmail: " + emailAddress +
+                "\nStreet Address: " + streetAddress +
+                "\n" + city + ", " + state + " " + zipCode +
+                "\n" + country;
     }
 }
