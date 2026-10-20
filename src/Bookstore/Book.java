@@ -14,6 +14,7 @@ public class Book {
     private int stockQuantity;
 
     // information required for publisher
+
     private String publisher;
     private int copiesSold;
     private double rating;
