@@ -1,7 +1,7 @@
-package geektext;
+package com.geektext;
 
 /**
- * Represents a registered User in the GeekText application.
+ * Represents a registered com.geektext.User in the GeekText application.
  * This class stores personal information, billing details, and login credentials.
  */
 public class User {
@@ -9,21 +9,21 @@ public class User {
     private String firstName;
     private String lastName;
     private String emailAddress;
-    
+
     // Physical address fields
     private String streetAddress;
     private String city;
     private String state;
     private String zipCode;
     private String country;
-    
+
     // Account credentials and payment information
     private String userName;
     private char[] password; // Stored as char[] instead of String for enhanced memory safety
-    private CreditCard creditCard; // Composition link to the CreditCard class
+    private CreditCard creditCard; // Composition link to the com.geektext.CreditCard class
 
     /**
-     * Constructs a new User profile with all mandatory details.
+     * Constructs a new com.geektext.User profile with all mandatory details.
      * Note: The password array is defensive-copied to maintain data integrity.
      */
     public User(String firstName, String lastName, String emailAddress, String streetAddress, String city, String state, String zipCode, String country, String userName, char[] password) {
@@ -139,17 +139,17 @@ public class User {
     }
 
     /**
-     * Generates a readable summary of the User Profile for console display.
+     * Generates a readable summary of the com.geektext.User Profile for console display.
      * Note: Sensitive info like the password and credit card are intentionally omitted here.
      */
     @Override
     public String toString() {
-        return "---User Profile---" + 
-               "\nUsername:" + userName + 
-               "\nFull Name: " + firstName + " " + lastName + 
-               "\nEmail: " + emailAddress + 
-               "\nStreet Address: " + streetAddress + 
-               "\n" + city + ", " + state + " " + zipCode + 
-               "\n" + country;
+        return "---com.geektext.User Profile---" +
+                "\nUsername:" + userName +
+                "\nFull Name: " + firstName + " " + lastName +
+                "\nEmail: " + emailAddress +
+                "\nStreet Address: " + streetAddress +
+                "\n" + city + ", " + state + " " + zipCode +
+                "\n" + country;
     }
 }

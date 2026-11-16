@@ -1,0 +1,83 @@
+package com.geektext;
+
+/**
+ * Represents a user's Credit Card in the GeekText application.
+ * This class stores essential card details and safely handles string representation.
+ */
+public class CreditCard {
+    // Private instance variables to ensure encapsulation
+    private String cardNumber;
+    private String cardHolderName;
+    private String expirationDate;
+    private String cvv;
+
+    /**
+     * Constructs a new com.geektext.CreditCard instance with all required attributes.
+     *
+     * @param cardNumber     The 16-digit credit card number
+     * @param cardHolderName The name of the person on the card
+     * @param expirationDate The card's expiry date (e.g., MM/YY)
+     * @param cvv            The 3 or 4-digit security code
+     */
+    public CreditCard(String cardNumber, String cardHolderName, String expirationDate, String cvv) {
+        this.cardNumber = cardNumber;
+        this.cardHolderName = cardHolderName;
+        this.expirationDate = expirationDate;
+        this.cvv = cvv;
+    }
+
+    // ==========================================
+    //          GETTERS AND SETTERS
+    // ==========================================
+
+    public String getCardNumber() {
+        return cardNumber;
+    }
+
+    public void setCardNumber(String cardNumber) {
+        this.cardNumber = cardNumber;
+    }
+
+    public String getCardHolderName() {
+        return cardHolderName;
+    }
+
+    public void setCardHolderName(String cardHolderName) {
+        this.cardHolderName = cardHolderName;
+    }
+
+    public String getExpirationDate() {
+        return expirationDate;
+    }
+
+    public void setExpirationDate(String expirationDate) {
+        this.expirationDate = expirationDate;
+    }
+
+    public String getCvv() {
+        return cvv;
+    }
+
+    public void setCvv(String cvv) {
+        this.cvv = cvv;
+    }
+
+    /**
+     * Generates a formatted string representing the credit card details.
+     * For security purposes, sensitive data like the CVV and full card number are masked.
+     */
+    @Override
+    public String toString() {
+        // Mask the card number, exposing only the final 4 digits if the input is valid
+        String maskedCard = (cardNumber != null && cardNumber.length() >= 4)
+                ? "#### #### #### " + cardNumber.substring(cardNumber.length() - 4)
+                : "Invalid Card Number";
+
+        // Build and return the formatted display string
+        return "---Credit Card Details---" +
+                "\nCard Number: " + maskedCard + // Safely masked
+                "\nCard Holder Name: " + cardHolderName +
+                "\nExpiration Date: " + expirationDate +
+                "\nCVV: ###"; // CVV is completely hidden
+    }
+}
