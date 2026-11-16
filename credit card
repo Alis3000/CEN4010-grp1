@@ -1,4 +1,4 @@
-package geektext;
+package com.geektext;
 
 /**
  * Represents a user's Credit Card in the GeekText application.
@@ -12,7 +12,7 @@ public class CreditCard {
     private String cvv;
 
     /**
-     * Constructs a new CreditCard instance with all required attributes.
+     * Constructs a new com.geektext.CreditCard instance with all required attributes.
      *
      * @param cardNumber     The 16-digit credit card number
      * @param cardHolderName The name of the person on the card
