@@ -2,7 +2,6 @@
 package com.geektext.wishlist;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -30,16 +29,14 @@ public class WishlistController {
 
     // POST: Create a wishlist
     @PostMapping("/users/{userId}/wishlists")
-    public ResponseEntity<String> createWishlist(
+    @ResponseStatus(HttpStatus.CREATED)
+    public void createWishlist(
             @PathVariable int userId,
             @RequestBody Map<String, String> request) {
 
         validateId(userId);
 
         service.createWishlist(userId, request.get("name"));
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body("Wishlist created successfully");
     }
 
     // GET: View books in a wishlist
@@ -53,7 +50,8 @@ public class WishlistController {
 
     // POST: Add a book to a wishlist
     @PostMapping("/wishlists/{wishlistId}/books")
-    public ResponseEntity<String> addBook(
+    @ResponseStatus(HttpStatus.CREATED)
+    public void addBook(
             @PathVariable int wishlistId,
             @RequestBody Map<String, Integer> request) {
 
@@ -68,24 +66,19 @@ public class WishlistController {
         }
 
         service.addBook(wishlistId, bookId);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body("Book added successfully");
     }
 
-    // DELETE: Remove a book
+    // DELETE: Move a book from a wishlist into the owner's cart.
     @DeleteMapping("/wishlists/{wishlistId}/books/{bookId}")
-    public ResponseEntity<String> removeBook(
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void moveBookToCart(
             @PathVariable int wishlistId,
             @PathVariable int bookId) {
 
         validateId(wishlistId);
         validateId(bookId);
 
-        service.removeBook(wishlistId, bookId);
-
-        return ResponseEntity.ok(
-                "Book removed successfully");
+        service.moveBookToCart(wishlistId, bookId);
     }
 
     private void validateId(int id) {

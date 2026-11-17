@@ -1,10 +1,12 @@
 
 package com.geektext.wishlist;
 
-import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -100,7 +102,7 @@ public class WishlistService {
                     );
                     return;
 
-                } catch (DataIntegrityViolationException e) {
+                } catch (DuplicateKeyException e) {
                     throw new ResponseStatusException(
                             HttpStatus.CONFLICT,
                             "Wishlist name or slot already exists");
@@ -151,17 +153,24 @@ public class WishlistService {
                     wishlistId, bookId
             );
 
-        } catch (DataIntegrityViolationException e) {
+                } catch (DuplicateKeyException e) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Book already in wishlist");
         }
     }
 
-    // Remove a book from a wishlist
-    public void removeBook(int wishlistId, int bookId) {
-
-        if (!wishlistExists(wishlistId)) {
+        // Move a book from a wishlist into its owner's cart.
+        @Transactional
+        public void moveBookToCart(int wishlistId, int bookId) {
+                Integer userId;
+                try {
+                        userId = jdbc.queryForObject(
+                                        "SELECT user_id FROM wishlists WHERE wishlist_id = ?",
+                                        Integer.class,
+                                        wishlistId
+                        );
+                } catch (EmptyResultDataAccessException e) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Wishlist not found");
         }
@@ -177,5 +186,15 @@ public class WishlistService {
                     HttpStatus.NOT_FOUND,
                     "Book not found in wishlist");
         }
+
+                try {
+                        jdbc.update(
+                                        "INSERT INTO cart_items (user_id, book_id) VALUES (?, ?)",
+                                        userId,
+                                        bookId
+                        );
+                } catch (DuplicateKeyException e) {
+                        // The book is already in the cart; it is still removed from the wishlist.
+                }
     }
 }
