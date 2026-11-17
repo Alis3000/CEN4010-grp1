@@ -37,11 +37,11 @@ public class Book {
     private double rating;
 
     @Column(length = 2000)
-    private String description;      // used by Feature 4
+    private String description;
 
-    private Integer yearPublished;   // used by Feature 4
+    private Integer yearPublished;
 
-    protected Book() { } // required by JPA
+    protected Book() { }
 
     public Book(int bookId, String title, String author, String genre, String isbn,
                 BigDecimal price, int stockQuantity, String publisher,

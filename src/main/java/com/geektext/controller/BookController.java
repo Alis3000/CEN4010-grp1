@@ -20,7 +20,7 @@ public class BookController {
         this.service = service;
     }
 
-    /** GET /api/books/genre/{genre} -> list of books in that genre */
+    /** GET /api/books/genre/{genre}
     @GetMapping("/genre/{genre}")
     public List<Book> getBooksByGenre(@PathVariable String genre) {
         return service.getBooksByGenre(genre);
