@@ -1,155 +1,51 @@
-package geektext;
+package com.geektext;
 
 /**
  * Represents a registered User in the GeekText application.
- * This class stores personal information, billing details, and login credentials.
+ * Maps to the users table in the MySQL database and stores account credentials and profile details.
  */
 public class User {
-    // Personal information and identity fields
-    private String firstName;
-    private String lastName;
-    private String emailAddress;
-    
-    // Physical address fields
-    private String streetAddress;
-    private String city;
-    private String state;
-    private String zipCode;
-    private String country;
-    
-    // Account credentials and payment information
-    private String userName;
-    private char[] password; // Stored as char[] instead of String for enhanced memory safety
-    private CreditCard creditCard; // Composition link to the CreditCard class
+    // Primary key identifier
+    private Integer userId;      // Auto-incremented primary key in the users table
+
+    // Required account credentials
+    private String username;     // Unique username used to look up and update the user profile
+    private String password;     // User password mapped to the password_hash column
+
+    // Optional personal and contact fields
+    private String firstName;    // User's first name
+    private String lastName;     // User's last name
+    private String email;        // User's email address (cannot be modified via profile update)
+    private String homeAddress;  // User's physical street/mailing address
 
     /**
-     * Constructs a new User profile with all mandatory details.
-     * Note: The password array is defensive-copied to maintain data integrity.
+     * Default no-argument constructor required by Spring Boot / Jackson
+     * to deserialize incoming JSON request bodies into a User object.
      */
-    public User(String firstName, String lastName, String emailAddress, String streetAddress, String city, String state, String zipCode, String country, String userName, char[] password) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.emailAddress = emailAddress;
-        this.streetAddress = streetAddress;
-        this.city = city;
-        this.state = state;
-        this.zipCode = zipCode;
-        this.country = country;
-        this.userName = userName;
-        // Clone the input array to prevent external modifications (Defensive Copying)
-        this.password = (password != null) ? password.clone() : null;
-    }
+    public User() {}
 
     // ==========================================
     //          GETTERS AND SETTERS
     // ==========================================
 
-    public String getFirstName() {
-        return firstName;
-    }
+    public Integer getUserId() { return userId; }
+    public void setUserId(Integer userId) { this.userId = userId; }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
 
-    public String getLastName() {
-        return lastName;
-    }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public String getEmailAddress() {
-        return emailAddress;
-    }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 
-    public void setEmailAddress(String emailAddress) {
-        this.emailAddress = emailAddress;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public String getStreetAddress() {
-        return streetAddress;
-    }
-
-    public void setStreetAddress(String streetAddress) {
-        this.streetAddress = streetAddress;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        this.city = city;
-    }
-
-    public String getState() {
-        return state;
-    }
-
-    public void setState(String state) {
-        this.state = state;
-    }
-
-    public String getZipCode() {
-        return zipCode;
-    }
-
-    public void setZipCode(String zipCode) {
-        this.zipCode = zipCode;
-    }
-
-    public String getCountry() {
-        return country;
-    }
-
-    public void setCountry(String country) {
-        this.country = country;
-    }
-
-    public String getUserName() {
-        return userName;
-    }
-
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-
-    /**
-     * Returns a copy of the password array to protect internal state encapsulation.
-     */
-    public char[] getPassword() {
-        return (this.password != null) ? this.password.clone() : null;
-    }
-
-    /**
-     * Updates the password by creating a defensive copy of the incoming array.
-     */
-    public void setPassword(char[] password) {
-        this.password = (password != null) ? password.clone() : null;
-    }
-
-    public CreditCard getCreditCard() {
-        return creditCard;
-    }
-
-    public void setCreditCard(CreditCard creditCard) {
-        this.creditCard = creditCard;
-    }
-
-    /**
-     * Generates a readable summary of the User Profile for console display.
-     * Note: Sensitive info like the password and credit card are intentionally omitted here.
-     */
-    @Override
-    public String toString() {
-        return "---User Profile---" + 
-               "\nUsername:" + userName + 
-               "\nFull Name: " + firstName + " " + lastName + 
-               "\nEmail: " + emailAddress + 
-               "\nStreet Address: " + streetAddress + 
-               "\n" + city + ", " + state + " " + zipCode + 
-               "\n" + country;
-    }
+    public String getHomeAddress() { return homeAddress; }
+    public void setHomeAddress(String homeAddress) { this.homeAddress = homeAddress; }
 }
